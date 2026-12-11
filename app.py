@@ -1,13 +1,42 @@
 from flask import Flask,render_template,url_for
+from datetime import date
 app = Flask(__name__)
 
 @app.route("/")
 def homepage():
     return render_template("index.html")
 
+
+
+
 @app.route("/dashboard")
 def dashboard():
-    return render_template("dashboard.html")
+
+
+    # =====================MESE E ANNO TABELLA DASHBOARD========================
+    today = date.today()
+    mesi = {
+        1: "gennaio", 2: "febbraio", 3: "marzo", 4: "aprile",
+        5: "maggio", 6: "giugno", 7: "luglio", 8: "agosto",
+        9: "settembre", 10: "ottobre", 11: "novembre", 12: "dicembre"
+    }
+    date_result = f"{mesi[today.month]} {today.year}"
+
+
+    #=====================CALENDARIO TABELLA===================================
+    weekday = today.weekday()
+
+
+
+
+
+
+
+
+    return render_template("dashboard.html", data=date_result)
+
+
+
 
 @app.route("/history")
 def history():
