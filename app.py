@@ -24,7 +24,28 @@ def dashboard():
 
 
     #=====================CALENDARIO TABELLA===================================
-    weekday = today.weekday()
+    today = date.today()
+    reference = date(today.year,today.month,1)
+    weekday = reference.weekday()
+    calendar = []
+    b = 1
+    if today.month in [1,3,5,7,8,10,12]:
+        month_length = 31
+    elif today.month == 2:
+        month_length = 28
+    else:
+        month_length = 30
+    
+    for a in range(weekday):
+        calendar.append("")
+   
+    while b <= month_length:
+        calendar.append(b)
+        b+=1
+    while len(calendar)<=35:
+        calendar.append("")
+
+    result = [date_result,calendar]
 
 
 
@@ -33,7 +54,8 @@ def dashboard():
 
 
 
-    return render_template("dashboard.html", data=date_result)
+
+    return render_template("dashboard.html", data=result)
 
 
 

@@ -15,56 +15,72 @@
             <div id="desktop-view">
                 <div class="cal">
                     <div class="cal-toolbar">
-                        <h3 class="cal-title">{{data}}</h3>
+                        <h3 class="cal-title">{{data[0]}}</h3>
                         <div class="cal-buttons"><span class="cal-btn cal-btn-today">Oggi</span><span class="cal-btn cal-btn-nav">‹&nbsp;&nbsp;›</span></div>
                     </div>
                     <table class="cal-table">
                         <thead><tr><th><a href="#" class=".cal-table-text">Lunedì</a></th><th><a href="#" class=".cal-table-text">Martedì</a></th><th><a href="#" class=".cal-table-text">Mercoledì</a></th><th><a href="#" class=".cal-table-text">Giovedì</a></th><th><a href="#" class=".cal-table-text">Venerdì</a></th><th><a href="#" class=".cal-table-text">Sabato</a></th><th><a href="#" class=".cal-table-text">Domenica</a></th></tr></thead>
                         <tbody>
-                        <tr>
-                            <td class="cal-day other"><a class="cal-num" href="#">27</a><div class="cal-ev ok">88.2%</div></td>
-                            <td class="cal-day other"><a class="cal-num" href="#">28</a><div class="cal-ev ok">91.4%</div></td>
-                            <td class="cal-day other"><a class="cal-num" href="#">29</a><div class="cal-ev low">56.4%</div></td>
-                            <td class="cal-day other"><a class="cal-num" href="#">30</a><div class="cal-ev ok">94.1%</div></td>
-                            <td class="cal-day"><a class="cal-num" href="#">1</a><div class="cal-ev ok">87.2%</div></td>
-                            <td class="cal-day"><a class="cal-num" href="#">2</a><div class="cal-ev ok">94.6%</div></td>
-                            <td class="cal-day"><a class="cal-num" href="#">3</a><div class="cal-ev ok">95.8%</div></td>
+                        <tr> 
+                            {%for x in range(7)%}
+                                <td class="cal-day">
+                                    {%if data[1][x]==""%}
+                                    <p class="cal-num" href="#">&nbsp;</p>
+                                    {%else%}
+                                    <a class="cal-num" href="#">{{data[1][x]}}</a>
+                                    <div class="cal-ev ok">88.2%</div></td>
+                                    {%endif%}
+                                </td>
+                            {%endfor%}
                         </tr>
                         <tr>
-                            <td class="cal-day"><a class="cal-num" href="#">4</a><div class="cal-ev ok">89.3%</div></td>
-                            <td class="cal-day"><a class="cal-num" href="#">5</a><div class="cal-ev ok">92.7%</div></td>
-                            <td class="cal-day"><a class="cal-num" href="#">6</a><div class="cal-ev low">58.9%</div></td>
-                            <td class="cal-day"><a class="cal-num" href="#">7</a><div class="cal-ev ok">96.5%</div></td>
-                            <td class="cal-day"><a class="cal-num" href="#">8</a><div class="cal-ev ok">93.1%<br>📝 Nota presente</div></td>
-                            <td class="cal-day"><a class="cal-num" href="#">9</a><div class="cal-ev ok">88.4%</div></td>
-                            <td class="cal-day"><a class="cal-num" href="#">10</a><div class="cal-ev ok">95.2%</div></td>
+                            {%for x in range(7,14)%}
+                                 <td class="cal-day">
+                                    {%if data[1][x]==""%}
+                                    <p class="cal-num" href="#">&nbsp;</p>
+                                    {%else%}
+                                    <a class="cal-num" href="#">{{data[1][x]}}</a>
+                                    <div class="cal-ev ok">88.2%</div></td>
+                                    {%endif%}
+                                </td>
+                            {%endfor%}
+                         
                         </tr>
                         <tr>
-                            <td class="cal-day"><a class="cal-num" href="#">11</a><div class="cal-ev ok">90.8%</div></td>
-                            <td class="cal-day"><a class="cal-num" href="#">12</a><div class="cal-ev ok">97.3%</div></td>
-                            <td class="cal-day"><a class="cal-num" href="#">13</a><div class="cal-ev low">59.1%<br>📝 Nota presente</div></td>
-                            <td class="cal-day"><a class="cal-num" href="#">14</a><div class="cal-ev ok">94%</div></td>
-                            <td class="cal-day"><a class="cal-num" href="#">15</a><div class="cal-ev ok">91.6%<br>📝 Nota presente</div></td>
-                            <td class="cal-day"><a class="cal-num" href="#">16</a><div class="cal-ev ok">89.9%</div></td>
-                            <td class="cal-day"><a class="cal-num" href="#">17</a><div class="cal-ev ok">96.2%<br>📝 Nota presente</div></td>
+                            {%for x in range(14,21)%}
+                                 <td class="cal-day">
+                                    {%if data[1][x]==""%}
+                                    <p class="cal-num" href="#">&nbsp;</p>
+                                    {%else%}
+                                    <a class="cal-num" href="#">{{data[1][x]}}</a>
+                                    <div class="cal-ev ok">88.2%</div></td>
+                                    {%endif%}
+                                </td>
+                            {%endfor%}
                         </tr>
                         <tr>
-                            <td class="cal-day"><a class="cal-num" href="#">18</a><div class="cal-ev ok">93.4%</div></td>
-                            <td class="cal-day today"><a class="cal-num" href="#">19</a><div class="cal-ev now">In corso</div></td>
-                            <td class="cal-day"><a class="cal-num" href="#">20</a><div class="cal-ev new">Inserita</div></td>
-                            <td class="cal-day"><a class="cal-num" href="#">21</a><div class="cal-ev new">Inserita</div></td>
-                            <td class="cal-day"><a class="cal-num" href="#">22</a><div class="cal-ev new">Inserita</div></td>
-                            <td class="cal-day"><a class="cal-num" href="#">23</a></td>
-                            <td class="cal-day"><a class="cal-num" href="#">24</a></td>
+                            {%for x in range(21,28)%}
+                                <td class="cal-day">
+                                    {%if data[1][x]==""%}
+                                    <p class="cal-num" href="#">&nbsp;</p>
+                                    {%else%}
+                                    <a class="cal-num" href="#">{{data[1][x]}}</a>
+                                    <div class="cal-ev ok">88.2%</div></td>
+                                    {%endif%}
+                                </td>
+                            {%endfor%}
                         </tr>
                         <tr>
-                            <td class="cal-day"><a class="cal-num" href="#">25</a></td>
-                            <td class="cal-day"><a class="cal-num" href="#">26</a></td>
-                            <td class="cal-day"><a class="cal-num" href="#">27</a></td>
-                            <td class="cal-day"><a class="cal-num" href="#">28</a></td>
-                            <td class="cal-day"><a class="cal-num" href="#">29</a></td>
-                            <td class="cal-day"><a class="cal-num" href="#">30</a></td>
-                            <td class="cal-day"><a class="cal-num" href="#">31</a></td>
+                            {%for x in range(28,35)%}
+                                <td class="cal-day">
+                                    {%if data[1][x]==""%}
+                                    <p class="cal-num" href="#">&nbsp;</p>
+                                    {%else%}
+                                    <a class="cal-num" href="#">{{data[1][x]}}</a>
+                                    <div class="cal-ev ok">88.2%</div></td>
+                                    {%endif%}
+                                </td>
+                            {%endfor%}
                         </tr>
                         </tbody>
                     </table>
