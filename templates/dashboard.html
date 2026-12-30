@@ -27,8 +27,9 @@
                                     {%if data[1][x]==""%}
                                     <p class="cal-num" href="#">&nbsp;</p>
                                     {%else%}
-                                    <a class="cal-num" href="#">{{data[1][x]}}</a>
-                                    <div class="cal-ev ok">88.2%</div></td>
+                                    <a class="cal-num" href="#">{{data[1][x]}}</a>            <!--giorno-->
+                                    <div class="cal-ev ok"style="background-color:{{data[3][x]}};">{{data[2][x]}}%</div></td>         <!--punteggio-->
+                                    
                                     {%endif%}
                                 </td>
                             {%endfor%}
@@ -40,7 +41,7 @@
                                     <p class="cal-num" href="#">&nbsp;</p>
                                     {%else%}
                                     <a class="cal-num" href="#">{{data[1][x]}}</a>
-                                    <div class="cal-ev ok">88.2%</div></td>
+                                    <div class="cal-ev ok"style="background-color:{{data[3][x]}};">{{data[2][x]}}%</div></td> 
                                     {%endif%}
                                 </td>
                             {%endfor%}
@@ -53,7 +54,7 @@
                                     <p class="cal-num" href="#">&nbsp;</p>
                                     {%else%}
                                     <a class="cal-num" href="#">{{data[1][x]}}</a>
-                                    <div class="cal-ev ok">88.2%</div></td>
+                                    <div class="cal-ev ok"style="background-color:{{data[3][x]}};">{{data[2][x]}}%</div></td> 
                                     {%endif%}
                                 </td>
                             {%endfor%}
@@ -65,7 +66,7 @@
                                     <p class="cal-num" href="#">&nbsp;</p>
                                     {%else%}
                                     <a class="cal-num" href="#">{{data[1][x]}}</a>
-                                    <div class="cal-ev ok">88.2%</div></td>
+                                    <div class="cal-ev ok"style="background-color:{{data[3][x]}};">{{data[2][x]}}%</div></td> 
                                     {%endif%}
                                 </td>
                             {%endfor%}
@@ -77,7 +78,7 @@
                                     <p class="cal-num" href="#">&nbsp;</p>
                                     {%else%}
                                     <a class="cal-num" href="#">{{data[1][x]}}</a>
-                                    <div class="cal-ev ok">88.2%</div></td>
+                                    <div class="cal-ev ok"style="background-color:{{data[3][x]}};">{{data[2][x]}}%</div></td> 
                                     {%endif%}
                                 </td>
                             {%endfor%}

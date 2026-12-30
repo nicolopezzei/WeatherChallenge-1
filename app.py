@@ -1,5 +1,8 @@
+from turtle import color
+
 from flask import Flask,render_template,url_for
 from datetime import date
+from random import Random,randint 
 app = Flask(__name__)
 
 @app.route("/")
@@ -28,7 +31,11 @@ def dashboard():
     reference = date(today.year,today.month,1)
     weekday = reference.weekday()
     calendar = []
+    points=[]
+    list_color=[]
     b = 1
+    
+    
     if today.month in [1,3,5,7,8,10,12]:
         month_length = 31
     elif today.month == 2:
@@ -40,19 +47,25 @@ def dashboard():
         calendar.append("")
    
     while b <= month_length:
+        day_point=(randint(50, 95))
+        if day_point<75:
+            point_color="red"
+
+        elif day_point<85:
+            point_color="orange"
+        else:
+            point_color="green"
+
+        points.append(day_point)
+        list_color.append(point_color)
         calendar.append(b)
         b+=1
+        
+        
     while len(calendar)<=35:
         calendar.append("")
 
-    result = [date_result,calendar]
-
-
-
-
-
-
-
+    result = [date_result,calendar,points,list_color]
 
 
     return render_template("dashboard.html", data=result)
